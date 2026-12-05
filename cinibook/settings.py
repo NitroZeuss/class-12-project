@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-0nw88sie10l*ix*&q@awbyzs5%*4kyl$fkie+b#u00=s&!l0lg
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "yourusername.pythonanywhere.com"
+    "adwait112.pythonanywhere.com",
 ]
 
 
