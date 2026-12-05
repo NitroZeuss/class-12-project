@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CINIBOOK — Cinema Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body class="page-landing">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <a class="brand brand-link" href="index.html">
+        <span class="brand-tag">NO. 01</span>
+        <h1>CINIBOOK</h1>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a class="nav-pill is-active" href="index.html">SHOWCASE</a>
+        <a class="nav-pill" href="booking.html">BOX OFFICE</a>
+      </nav>
+      <div class="topbar-meta">
+        <span id="auth-user-badge" class="mono-badge pill-badge user-pill hidden"></span>
+        <button id="toggle-auth-btn" class="btn-pill-action" type="button" aria-expanded="false">
+          <span>SIGN IN</span>
+        </button>
+        <button id="logout-btn" class="btn-editorial-link hidden" type="button">
+          <span>SIGN OUT</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Apple-inspired Frosted Auth Sheet Modal -->
+  <div id="auth-drawer" class="sheet-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-sheet-title">
+    <div class="sheet-backdrop" data-close-auth></div>
+    <div class="sheet-panel">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <span class="step-num">ATELIER ACCESS</span>
+          <h2 id="auth-sheet-title" class="sheet-title">Member Pass</h2>
+        </div>
+        <button id="close-auth-btn" class="icon-close-btn" type="button" aria-label="Close authentication modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="segmented-control" role="tablist" aria-label="Authentication mode">
+        <div id="auth-segment-thumb" class="segmented-thumb" aria-hidden="true"></div>
+        <button class="segmented-btn is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">
+          SIGN IN
+        </button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" data-auth-tab="register">
+          CREATE ACCOUNT
+        </button>
+      </div>
+
+      <div class="sheet-forms">
+        <form id="login-form" class="auth-pane is-active" data-auth-pane="login">
+          <div class="form-row">
+            <label for="login-username">USERNAME</label>
+            <input id="login-username" type="text" placeholder="rahul" autocomplete="username" required />
+          </div>
+          <div class="form-row">
+            <label for="login-password">PASSWORD</label>
+            <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary btn-pill full-width" type="submit">
+            <span>CONTINUE TO ATELIER</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-pane" data-auth-pane="register">
+          <div class="form-split">
+            <div class="form-row">
+              <label for="register-username">USERNAME</label>
+              <input id="register-username" type="text" placeholder="neha" autocomplete="username" required />
+            </div>
+            <div class="form-row">
+              <label for="register-email">EMAIL</label>
+              <input id="register-email" type="email" placeholder="neha@example.com" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="register-password">PASSWORD</label>
+            <input id="register-password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required />
+          </div>
+          <button class="btn btn-primary btn-pill full-width" type="submit">
+            <span>CREATE MEMBER PASS</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Island-style Status Pill -->
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+  <!-- Forefront Cinema Stage (fbicold.mp4) -->
+  <section class="hero-stage-shell">
+    <div id="cinema-stage" class="cinema-stage">
+      <video
+        id="hero-reel-video"
+        class="cinema-stage-video"
+        src="media/fbicold.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="cinema-stage-scrim" aria-hidden="true"></div>
+      <div class="cinema-stage-grain" aria-hidden="true"></div>
+
+      <div class="cinema-stage-top">
+        <div class="stage-live-pill">
+          <span class="live-dot live-dot-light" aria-hidden="true"></span>
+          <span id="stage-reel-label">REEL 01 &middot; FBICOLD &middot; OPENING MONTAGE</span>
+        </div>
+        <button id="stage-toggle-play" class="glass-control-btn" type="button" aria-label="Pause or play featured reel">
+          PAUSE REEL
+        </button>
+      </div>
+
+      <div class="cinema-stage-content">
+        <span class="stage-eyebrow">BLACK &amp; WHITE NOIR ARCHIVE &middot; 24 FPS</span>
+        <h2 class="stage-headline">
+          Cinema, distilled to <span class="hero-italic">pure presence.</span>
+        </h2>
+        <p id="stage-subtitle" class="stage-subtitle">
+          High-contrast chiaroscuro, razor-sharp montage, and an intimate private box office.
+        </p>
+
+        <div class="stage-actions">
+          <a class="btn btn-light btn-pill" href="booking.html">
+            <span>ENTER BOX OFFICE</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="btn btn-glass btn-pill" href="#montage-studies">
+            <span>EXPLORE NOIR REELS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rotating Director Epigraph Below Stage -->
+    <div class="stage-quote-strip">
+      <figure id="hero-quote-wrap" class="hero-quote-wrap stage-quote-figure">
+        <blockquote id="hero-quote-text" class="hero-quote-text">
+          &ldquo;Cinema is a matter of what&rsquo;s in the frame and what&rsquo;s out.&rdquo;
+        </blockquote>
+        <figcaption class="hero-quote-foot">
+          <span id="hero-quote-author" class="hero-quote-author">&mdash; Martin Scorsese</span>
+          <button id="next-quote-btn" class="micro-pill-btn" type="button" aria-label="Show another director quote">
+            NEXT QUOTE &circlearrowright;
+          </button>
+        </figcaption>
+      </figure>
+      <div class="stage-metrics">
+        <div class="metric-item">
+          <span class="step-num">CURATION</span>
+          <strong id="landing-films-count">&mdash; FILMS</strong>
+        </div>
+        <div class="metric-item">
+          <span class="step-num">TONIGHT</span>
+          <strong id="landing-shows-count">&mdash; SCREENINGS</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="landing-main">
+    <!-- Noir Montage Studies (noir.mp4 & part.mp4 + fbicold.mp4 switcher) -->
+    <section id="montage-studies" class="section-block scroll-reveal" style="--delay: 0.04s">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="step-num">01</span>
+          <h2>NOIR MONTAGE STUDIES</h2>
+        </div>
+        <span class="mono-badge">SELECT ANY REEL TO PROJECT ABOVE</span>
+      </div>
+
+      <div id="reel-gallery" class="noir-exhibition">
+        <article class="reel-diptych reel-card is-stage-active" data-reel-src="media/fbicold.mp4" data-reel-label="REEL 01 · FBICOLD · OPENING MONTAGE">
+          <div class="diptych-media">
+            <video src="media/fbicold.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="diptych-scrim" aria-hidden="true"></div>
+            <span class="reel-chip diptych-chip">REEL 01 &middot; LEAD</span>
+          </div>
+          <div class="diptych-copy">
+            <span class="diptych-num" aria-hidden="true">01</span>
+            <span class="step-num">MONOCHROME STUDY &middot; 24 FPS</span>
+            <h3 class="diptych-title">Cold <span class="hero-italic">Signal</span></h3>
+            <p class="diptych-desc">Kinetic monochrome cuts built on tension, silhouette, and razor-sharp negative space.</p>
+            <blockquote class="diptych-quote">&ldquo;Light is everything. Without shadow there is no cinema.&rdquo;</blockquote>
+            <div class="diptych-foot">
+              <span class="diptych-author">&mdash; Federico Fellini</span>
+              <span class="diptych-action">PROJECT ON STAGE <span class="btn-arrow" aria-hidden="true">&uarr;</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="reel-diptych reel-card is-reversed is-inverted" data-reel-src="media/noir.mp4" data-reel-label="REEL 02 · NOIR · SHADOW & CHIAROSCURO">
+          <div class="diptych-media">
+            <video src="media/noir.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="diptych-scrim" aria-hidden="true"></div>
+            <span class="reel-chip diptych-chip">REEL 02 &middot; NOIR</span>
+          </div>
+          <div class="diptych-copy">
+            <span class="diptych-num" aria-hidden="true">02</span>
+            <span class="step-num">CHIAROSCURO &middot; ARCHIVE</span>
+            <h3 class="diptych-title">Shadow &amp; <span class="hero-italic">Glass</span></h3>
+            <p class="diptych-desc">Smoke, tungsten glare, and Venetian-blind geometry cut in classic noir cadence.</p>
+            <blockquote class="diptych-quote">&ldquo;If it can be written, or thought, it can be filmed.&rdquo;</blockquote>
+            <div class="diptych-foot">
+              <span class="diptych-author">&mdash; Stanley Kubrick</span>
+              <span class="diptych-action">PROJECT ON STAGE <span class="btn-arrow" aria-hidden="true">&uarr;</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="reel-diptych reel-card" data-reel-src="media/part.mp4" data-reel-label="REEL 03 · PART · VELOCITY & CUT">
+          <div class="diptych-media">
+            <video src="media/part.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="diptych-scrim" aria-hidden="true"></div>
+            <span class="reel-chip diptych-chip">REEL 03 &middot; MONTAGE</span>
+          </div>
+          <div class="diptych-copy">
+            <span class="diptych-num" aria-hidden="true">03</span>
+            <span class="step-num">ASSOCIATIVE CUT &middot; RHYTHM</span>
+            <h3 class="diptych-title">Velocity &amp; <span class="hero-italic">Cut</span></h3>
+            <p class="diptych-desc">Rapid associative montage where rhythm conjures meaning between single frames.</p>
+            <blockquote class="diptych-quote">&ldquo;Editing is where the film is truly written for the third time.&rdquo;</blockquote>
+            <div class="diptych-foot">
+              <span class="diptych-author">&mdash; Robert Bresson</span>
+              <span class="diptych-action">PROJECT ON STAGE <span class="btn-arrow" aria-hidden="true">&uarr;</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Curated Cinema Fact Interlude -->
+    <aside id="cinema-fact-card" class="cinema-fact-card scroll-reveal" style="--delay: 0.06s" aria-label="Cinema trivia">
+      <div class="fact-head">
+        <span id="fact-tag" class="step-num">CELLULOID LORE &middot; 01/08</span>
+        <button id="shuffle-fact-btn" class="micro-pill-btn" type="button">
+          ANOTHER FACT &rarr;
+        </button>
+      </div>
+      <p id="fact-text" class="fact-text">
+        Standard 35mm cinema projects 24 individual still frames every second—meaning a two-hour feature unspools more than 172,800 photographs in darkness.
+      </p>
+    </aside>
+
+    <!-- Featured Films from Live Database -->
+    <section class="section-block scroll-reveal" style="--delay: 0.08s">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="step-num">02</span>
+          <h2>CURRENTLY IN THE VAULT</h2>
+        </div>
+        <a class="btn-link" href="booking.html">ALL FILMS &amp; SHOWTIMES &rarr;</a>
+      </div>
+
+      <div id="featured-movies-grid" class="movies-grid featured-grid"></div>
+
+      <div class="vault-cta-bar">
+        <a class="btn btn-primary btn-pill" href="booking.html">
+          <span>PROCEED TO SEAT RESERVATIONS</span>
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="atelier-footer scroll-reveal">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="brand-tag">CINIBOOK ATELIER</span>
+        <p class="footer-epigraph">&ldquo;Every great film should seem new every time you see it.&rdquo; &mdash; Roger Ebert</p>
+      </div>
+      <div class="footer-specs">
+        <span>2.39:1 ANAMORPHIC</span>
+        <span class="tag-sep">/</span>
+        <span>24 FPS</span>
+        <span class="tag-sep">/</span>
+        <a class="btn-link" href="booking.html">BOX OFFICE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="core.js?v=5"></script>
+  <script src="landing.js?v=5"></script>
+</body>
+</html>

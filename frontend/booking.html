@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CINIBOOK — Box Office &amp; Reservations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body class="page-booking">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <a class="brand brand-link" href="index.html">
+        <span class="brand-tag">NO. 01</span>
+        <h1>CINIBOOK</h1>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="index.html">SHOWCASE</a>
+        <a class="nav-pill is-active" href="booking.html">BOX OFFICE</a>
+      </nav>
+      <div class="topbar-meta">
+        <span id="stats-badge" class="mono-badge pill-badge">LOADING</span>
+        <span id="auth-user-badge" class="mono-badge pill-badge user-pill hidden"></span>
+        <button id="toggle-manage-btn" class="btn-editorial-link hidden" type="button" aria-expanded="false">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span>MANAGE CATALOG</span>
+        </button>
+        <button id="toggle-auth-btn" class="btn-pill-action" type="button" aria-expanded="false">
+          <span>SIGN IN</span>
+        </button>
+        <button id="logout-btn" class="btn-editorial-link hidden" type="button">
+          <span>SIGN OUT</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Apple-inspired Frosted Auth Sheet Modal -->
+  <div id="auth-drawer" class="sheet-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-sheet-title">
+    <div class="sheet-backdrop" data-close-auth></div>
+    <div class="sheet-panel">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <span class="step-num">ATELIER ACCESS</span>
+          <h2 id="auth-sheet-title" class="sheet-title">Member Pass</h2>
+        </div>
+        <button id="close-auth-btn" class="icon-close-btn" type="button" aria-label="Close authentication modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="segmented-control" role="tablist" aria-label="Authentication mode">
+        <div id="auth-segment-thumb" class="segmented-thumb" aria-hidden="true"></div>
+        <button class="segmented-btn is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">
+          SIGN IN
+        </button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" data-auth-tab="register">
+          CREATE ACCOUNT
+        </button>
+      </div>
+
+      <div class="sheet-forms">
+        <form id="login-form" class="auth-pane is-active" data-auth-pane="login">
+          <div class="form-row">
+            <label for="login-username">USERNAME</label>
+            <input id="login-username" type="text" placeholder="rahul" autocomplete="username" required />
+          </div>
+          <div class="form-row">
+            <label for="login-password">PASSWORD</label>
+            <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary btn-pill full-width" type="submit">
+            <span>CONTINUE TO ATELIER</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-pane" data-auth-pane="register">
+          <div class="form-split">
+            <div class="form-row">
+              <label for="register-username">USERNAME</label>
+              <input id="register-username" type="text" placeholder="neha" autocomplete="username" required />
+            </div>
+            <div class="form-row">
+              <label for="register-email">EMAIL</label>
+              <input id="register-email" type="email" placeholder="neha@example.com" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="register-password">PASSWORD</label>
+            <input id="register-password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required />
+          </div>
+          <button class="btn btn-primary btn-pill full-width" type="submit">
+            <span>CREATE MEMBER PASS</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog Management Drawer -->
+  <section id="manage-drawer" class="manage-drawer" aria-hidden="true">
+    <div class="drawer-collapse">
+      <div class="drawer-inner">
+        <div class="drawer-grid">
+          <form id="movie-form" class="editorial-panel surface-card">
+            <div class="box-header">
+              <span class="step-num">NEW</span>
+              <h2>ADD FILM</h2>
+            </div>
+            <div class="form-row">
+              <label for="movie-title">TITLE</label>
+              <input id="movie-title" type="text" placeholder="Interstellar" required />
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="movie-genre">GENRE</label>
+                <input id="movie-genre" type="text" placeholder="Sci-Fi" required />
+              </div>
+              <div class="form-row">
+                <label for="movie-language">LANGUAGE</label>
+                <input id="movie-language" type="text" value="English" required />
+              </div>
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="movie-duration">DURATION (MIN)</label>
+                <input id="movie-duration" type="number" min="1" placeholder="169" required />
+              </div>
+              <div class="form-row">
+                <label for="movie-description">SYNOPSIS</label>
+                <input id="movie-description" type="text" placeholder="Optional note" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-pill full-width" type="submit">
+              <span>PUBLISH FILM</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <form id="show-form" class="editorial-panel surface-card">
+            <div class="box-header">
+              <span class="step-num">NEW</span>
+              <h2>ADD SCREENING</h2>
+            </div>
+            <div class="form-row">
+              <label for="show-movie">FILM</label>
+              <select id="show-movie" required></select>
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="show-theatre">THEATRE / SCREEN</label>
+                <input id="show-theatre" type="text" placeholder="PVR IMAX Screen 1" required />
+              </div>
+              <div class="form-row">
+                <label for="show-time">DATE &amp; TIME</label>
+                <input id="show-time" type="datetime-local" required />
+              </div>
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="show-price">PRICE (INR)</label>
+                <input id="show-price" type="number" min="1" step="0.01" placeholder="250" required />
+              </div>
+              <div class="form-row">
+                <label for="show-seats">CAPACITY</label>
+                <input id="show-seats" type="number" min="1" value="50" required />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-pill full-width" type="submit">
+              <span>SCHEDULE SHOW</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Island-style Status Pill -->
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+  <!-- Compact Box Office Editorial Header -->
+  <section class="hero-band boxoffice-band">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">PRIVATE BOX OFFICE &middot; SCREENINGS &amp; SEATING</span>
+        <h2 class="hero-headline boxoffice-headline">
+          Select your screening, <span class="hero-italic">claim your seat.</span>
+        </h2>
+      </div>
+      <div class="hero-meta">
+        <div id="hero-live-pill" class="hero-live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="hero-live-text">NOW CURATING</span>
+        </div>
+        <a class="micro-pill-btn back-showcase-link" href="index.html">&larr; BACK TO SHOWCASE</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <div class="left-col">
+      <section class="section-block scroll-reveal" style="--delay: 0.02s">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="step-num">01</span>
+            <h2>NOW SHOWING</h2>
+          </div>
+          <div class="section-actions">
+            <button id="show-all-movies-btn" class="btn-link hidden" type="button">VIEW ALL</button>
+          </div>
+        </div>
+        <div id="genre-filter-bar" class="genre-filter-bar" aria-label="Filter films by genre"></div>
+        <div id="movies-grid" class="movies-grid"></div>
+      </section>
+
+      <!-- Curated Cinema Fact Interlude -->
+      <aside id="cinema-fact-card" class="cinema-fact-card scroll-reveal" style="--delay: 0.05s" aria-label="Cinema trivia">
+        <div class="fact-head">
+          <span id="fact-tag" class="step-num">CELLULOID LORE &middot; 01/08</span>
+          <button id="shuffle-fact-btn" class="micro-pill-btn" type="button">
+            ANOTHER FACT &rarr;
+          </button>
+        </div>
+        <p id="fact-text" class="fact-text">
+          Standard 35mm cinema projects 24 individual still frames every second—meaning a two-hour feature unspools more than 172,800 photographs in darkness.
+        </p>
+      </aside>
+
+      <section id="screenings-section" class="section-block scroll-reveal" style="--delay: 0.08s">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="step-num">02</span>
+            <h2>SCREENINGS</h2>
+          </div>
+          <span id="shows-count-label" class="mono-badge"></span>
+        </div>
+        <div id="shows-list" class="shows-list"></div>
+      </section>
+
+      <section class="section-block scroll-reveal" style="--delay: 0.14s">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="step-num">04</span>
+            <h2>RESERVATIONS</h2>
+          </div>
+          <span id="bookings-count-label" class="mono-badge"></span>
+        </div>
+        <div id="bookings-list" class="bookings-list"></div>
+      </section>
+    </div>
+
+    <aside id="ticket-aside" class="right-col scroll-reveal" style="--delay: 0.1s">
+      <div id="ticket-terminal" class="ticket-terminal">
+        <div class="box-header">
+          <span class="step-num">03</span>
+          <h2>RESERVE SEATS</h2>
+        </div>
+
+        <div id="selected-show-preview" class="selected-preview">
+          <p class="muted">Select a screening from step 02 to begin.</p>
+        </div>
+
+        <div id="terminal-curator-note" class="terminal-curator-note">
+          <span class="curator-label">PROJECTION NOTE</span>
+          <p id="terminal-note-text" class="curator-copy">&ldquo;A film is never really good unless the camera is an eye in the head of a poet.&rdquo; &mdash; Orson Welles</p>
+        </div>
+
+        <div class="ticket-perforation" aria-hidden="true">
+          <span class="notch notch-left"></span>
+          <span class="perf-line"></span>
+          <span class="notch notch-right"></span>
+        </div>
+
+        <form id="booking-form">
+          <div class="form-row">
+            <label for="customer-name">GUEST NAME</label>
+            <input id="customer-name" type="text" placeholder="Aarav Mehta" required />
+          </div>
+          <div class="form-row">
+            <label for="customer-phone">TELEPHONE</label>
+            <input id="customer-phone" type="tel" placeholder="9876543210" required />
+          </div>
+          <div class="form-row">
+            <label for="seats-booked">GUESTS</label>
+            <div class="stepper">
+              <button id="seat-minus" class="stepper-btn" type="button" aria-label="Decrease seats">&minus;</button>
+              <input id="seats-booked" type="number" min="1" value="1" required />
+              <button id="seat-plus" class="stepper-btn" type="button" aria-label="Increase seats">+</button>
+            </div>
+          </div>
+
+          <div class="total-bar">
+            <span>TOTAL</span>
+            <strong id="total-price">INR 0.00</strong>
+          </div>
+
+          <button id="book-submit-btn" class="btn btn-primary btn-pill full-width" type="submit" disabled>
+            <span>CONFIRM RESERVATION</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="atelier-footer scroll-reveal">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="brand-tag">CINIBOOK ATELIER</span>
+        <p class="footer-epigraph">&ldquo;Every great film should seem new every time you see it.&rdquo; &mdash; Roger Ebert</p>
+      </div>
+      <div class="footer-specs">
+        <span>2.39:1 ANAMORPHIC</span>
+        <span class="tag-sep">/</span>
+        <span>24 FPS</span>
+        <span class="tag-sep">/</span>
+        <a class="btn-link" href="index.html">SHOWCASE</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Quick-Reserve Pill -->
+  <button id="mobile-reserve-dock" class="mobile-reserve-dock" type="button">
+    <span class="dock-meta">
+      <span id="dock-title" class="dock-title">SCREENING SELECTED</span>
+      <span id="dock-sub" class="dock-sub">TAP TO RESERVE</span>
+    </span>
+    <span class="dock-cta">RESERVE &rarr;</span>
+  </button>
+
+  <script src="core.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
