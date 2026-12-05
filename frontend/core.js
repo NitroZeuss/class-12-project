@@ -1,6 +1,6 @@
 (() => {
   const API_BASE =
-    window.location.port === '8000' ? '/api' : 'http://127.0.0.1:8000/api';
+    window.location.port === '8000' ? '/api' : 'https://adwait112.pythonanywhere.com/api';
 
   const ACCESS_TOKEN_KEY = 'cinibook_access_token';
   const REFRESH_TOKEN_KEY = 'cinibook_refresh_token';
